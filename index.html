@@ -1,0 +1,2522 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANZZSTORE | Premium Digital Products</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           CSS VARIABLES & ROOT STYLES - 150 lines
+        ============================================ */
+        :root {
+            /* Brand Colors - SANZZSTORE (Premium Theme) */
+            --primary: #3B82F6;
+            --primary-dark: #2563EB;
+            --primary-light: #60A5FA;
+            --secondary: #10B981;
+            --secondary-dark: #059669;
+            --accent: #8B5CF6;
+            --accent-dark: #7C3AED;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            --success: #10B981;
+            --info: #3B82F6;
+            
+            /* Premium Gradient Colors */
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, #06B6D4 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent) 0%, var(--primary-dark) 100%);
+            --gradient-danger: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+            --gradient-premium: linear-gradient(135deg, #6366F1 0%, #8B5CF6 25%, #3B82F6 50%, #06B6D4 75%, #10B981 100%);
+            
+            /* Payment Brand Gradients */
+            --gradient-dana: linear-gradient(135deg, #00B09B 0%, #96C93D 100%);
+            --gradient-ovo: linear-gradient(135deg, #4A00E0 0%, #8E2DE2 100%);
+            --gradient-gopay: linear-gradient(135deg, #00C9FF 0%, #92FE9D 100%);
+            
+            /* Neutral Colors */
+            --dark-1: #0F172A;
+            --dark-2: #1E293B;
+            --dark-3: #334155;
+            --dark-4: #475569;
+            --light-1: #F8FAFC;
+            --light-2: #F1F5F9;
+            --light-3: #E2E8F0;
+            --light-4: #CBD5E1;
+            
+            /* Shadows & Effects */
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            --shadow-glow: 0 0 30px rgba(59, 130, 246, 0.3);
+            --shadow-premium: 0 0 40px rgba(139, 92, 246, 0.4);
+            
+            /* Typography */
+            --font-primary: 'Inter', sans-serif;
+            --font-secondary: 'Poppins', sans-serif;
+            --font-brand: 'Montserrat', sans-serif;
+            
+            /* Spacing */
+            --space-1: 0.25rem;
+            --space-2: 0.5rem;
+            --space-3: 0.75rem;
+            --space-4: 1rem;
+            --space-5: 1.25rem;
+            --space-6: 1.5rem;
+            --space-8: 2rem;
+            --space-10: 2.5rem;
+            --space-12: 3rem;
+            --space-16: 4rem;
+            --space-20: 5rem;
+            
+            /* Border Radius */
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-2xl: 1.5rem;
+            --radius-3xl: 2rem;
+            --radius-full: 9999px;
+            
+            /* Transitions */
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: 400ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            
+            /* Z-index */
+            --z-dropdown: 100;
+            --z-sticky: 200;
+            --z-modal: 300;
+            --z-popover: 400;
+            --z-toast: 500;
+        }
+        
+        /* ============================================
+           BASE STYLES - 120 lines
+        ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: var(--font-primary);
+            background: var(--dark-1);
+            color: var(--light-1);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* Animated Background Elements */
+        .bg-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .bg-element {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+        
+        .bg-element:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .bg-element:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: var(--accent);
+            top: 60%;
+            right: 10%;
+            animation-delay: -5s;
+            animation-duration: 25s;
+        }
+        
+        .bg-element:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            background: var(--secondary);
+            bottom: 10%;
+            left: 20%;
+            animation-delay: -10s;
+            animation-duration: 30s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(20px, 20px) rotate(90deg);
+            }
+            50% {
+                transform: translate(0, 40px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-20px, 20px) rotate(270deg);
+            }
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-secondary);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--space-4);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--gradient-premium);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: var(--font-brand);
+            letter-spacing: -0.5px;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-full);
+        }
+        
+        p {
+            color: var(--light-3);
+            margin-bottom: var(--space-4);
+            line-height: 1.7;
+            font-size: 1.125rem;
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        /* ============================================
+           UTILITY CLASSES - 180 lines
+        ============================================ */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--space-6);
+        }
+        
+        .text-center { text-align: center; }
+        .text-gradient { background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .text-gradient-premium { background: var(--gradient-premium); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-3);
+            padding: var(--space-4) var(--space-8);
+            border-radius: var(--radius-xl);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            border: none;
+            outline: none;
+            position: relative;
+            overflow: hidden;
+            font-family: var(--font-secondary);
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+        }
+        
+        .btn-primary:hover {
+            box-shadow: var(--shadow-xl), var(--shadow-premium);
+        }
+        
+        .btn-secondary {
+            background: var(--gradient-secondary);
+            color: white;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-accent {
+            background: var(--gradient-accent);
+            color: white;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-danger {
+            background: var(--gradient-danger);
+            color: white;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--light-2);
+            border: 2px solid var(--dark-4);
+        }
+        
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary-light);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-lg {
+            padding: var(--space-5) var(--space-10);
+            font-size: 1.125rem;
+            border-radius: var(--radius-2xl);
+        }
+        
+        .btn-sm {
+            padding: var(--space-2) var(--space-4);
+            font-size: 0.875rem;
+            border-radius: var(--radius-lg);
+        }
+        
+        .section {
+            padding: var(--space-20) 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: var(--space-16);
+        }
+        
+        .section-title p {
+            max-width: 600px;
+            margin: var(--space-6) auto 0;
+            font-size: 1.25rem;
+        }
+        
+        .grid {
+            display: grid;
+            gap: var(--space-8);
+        }
+        
+        .grid-cols-1 { grid-template-columns: 1fr; }
+        .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+        
+        /* ============================================
+           HEADER & NAVIGATION - 120 lines
+        ============================================ */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: var(--z-sticky);
+            padding: var(--space-4) 0;
+            transition: all var(--transition-normal);
+        }
+        
+        .header.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-premium);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .logo-text {
+            font-family: var(--font-brand);
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: var(--gradient-premium);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: var(--space-8);
+        }
+        
+        .nav-link {
+            font-weight: 600;
+            color: var(--light-3);
+            transition: all var(--transition-fast);
+            position: relative;
+            padding: var(--space-2) 0;
+        }
+        
+        .nav-link:hover {
+            color: var(--light-1);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width var(--transition-normal);
+            border-radius: var(--radius-full);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+        }
+        
+        /* ============================================
+           HERO SECTION - 120 lines
+        ============================================ */
+        .hero {
+            padding-top: 12rem;
+            padding-bottom: 8rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 700px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--primary-light);
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            margin-bottom: var(--space-8);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+            }
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: var(--space-6);
+        }
+        
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--light-3);
+            margin-bottom: var(--space-10);
+            max-width: 600px;
+        }
+        
+        .hero-actions {
+            display: flex;
+            gap: var(--space-6);
+            flex-wrap: wrap;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: var(--space-12);
+            margin-top: var(--space-16);
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-premium);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: var(--space-2);
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--light-4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* ============================================
+           PRODUCTS SECTION - 300 lines
+        ============================================ */
+        .product-category {
+            margin-bottom: var(--space-20);
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-12);
+            flex-wrap: wrap;
+            gap: var(--space-6);
+        }
+        
+        .category-title {
+            font-size: 2rem;
+            color: var(--light-1);
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+        }
+        
+        .category-title i {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2rem;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--space-8);
+        }
+        
+        .product-card {
+            background: linear-gradient(145deg, var(--dark-2), var(--dark-1));
+            border-radius: var(--radius-2xl);
+            padding: var(--space-8);
+            border: 1px solid var(--dark-3);
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+            z-index: 1;
+        }
+        
+        .product-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: left 0.6s;
+        }
+        
+        .product-card:hover::after {
+            left: 100%;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-2xl), var(--shadow-glow);
+        }
+        
+        .product-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .product-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            color: white;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .product-info {
+            flex: 1;
+        }
+        
+        .product-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--light-1);
+            margin-bottom: var(--space-1);
+        }
+        
+        .product-tag {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--secondary);
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .product-description {
+            color: var(--light-3);
+            font-size: 0.875rem;
+            margin-bottom: var(--space-6);
+            line-height: 1.6;
+        }
+        
+        .product-features {
+            margin-bottom: var(--space-6);
+        }
+        
+        .feature-list {
+            list-style: none;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-3) 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--light-3);
+            font-size: 0.875rem;
+        }
+        
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-item i {
+            color: var(--primary);
+            font-size: 0.875rem;
+        }
+        
+        .product-pricing {
+            background: var(--dark-3);
+            border-radius: var(--radius-xl);
+            padding: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+        
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-2) 0;
+        }
+        
+        .price-label {
+            color: var(--light-3);
+            font-size: 0.875rem;
+        }
+        
+        .price-value {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: var(--space-4);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .product-actions .btn {
+            flex: 1;
+            font-size: 0.875rem;
+            padding: var(--space-3) var(--space-4);
+        }
+        
+        /* ============================================
+           PAYMENT METHODS - 150 lines
+        ============================================ */
+        .payment-section {
+            background: linear-gradient(135deg, var(--dark-2), var(--dark-1));
+            border-radius: var(--radius-3xl);
+            padding: var(--space-20);
+            margin: var(--space-20) 0;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .payment-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-premium);
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-8);
+            margin-top: var(--space-12);
+        }
+        
+        .payment-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all var(--transition-normal);
+        }
+        
+        .payment-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .payment-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+        
+        .payment-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .payment-icon.dana {
+            background: var(--gradient-dana);
+        }
+        
+        .payment-icon.ovo {
+            background: var(--gradient-ovo);
+        }
+        
+        .payment-icon.gopay {
+            background: var(--gradient-gopay);
+        }
+        
+        .payment-icon.qris {
+            background: linear-gradient(135deg, #3B82F6, #2563EB);
+        }
+        
+        .payment-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--light-1);
+        }
+        
+        .payment-number-container {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            margin-bottom: var(--space-6);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .payment-number {
+            font-family: 'Courier New', monospace;
+            font-size: 1.25rem;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 1px;
+            background: var(--gradient-premium);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .copy-btn {
+            width: 100%;
+            margin-top: var(--space-4);
+        }
+        
+        .copy-indicator {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--secondary);
+            color: white;
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all var(--transition-normal);
+            z-index: 2;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .copy-indicator.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* ============================================
+           QRIS MODAL - 150 lines
+        ============================================ */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: var(--z-modal);
+            justify-content: center;
+            align-items: center;
+            padding: var(--space-6);
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+        
+        .modal.active {
+            display: flex;
+            opacity: 1;
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: linear-gradient(145deg, var(--dark-2), var(--dark-1));
+            border-radius: var(--radius-3xl);
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow-2xl);
+            position: relative;
+            animation: modalSlideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            overflow: hidden;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-premium);
+        }
+        
+        .modal-header {
+            padding: var(--space-8);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .modal-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--light-1);
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+        }
+        
+        .modal-close {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-full);
+            color: var(--light-3);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            font-size: 1.25rem;
+        }
+        
+        .modal-close:hover {
+            background: var(--primary);
+            color: white;
+            transform: rotate(90deg);
+        }
+        
+        .modal-body {
+            padding: var(--space-8);
+            text-align: center;
+        }
+        
+        .qris-container {
+            background: white;
+            padding: var(--space-6);
+            border-radius: var(--radius-xl);
+            margin: 0 auto var(--space-8);
+            max-width: 320px;
+            box-shadow: var(--shadow-xl);
+            border: 2px solid var(--primary);
+        }
+        
+        .qris-image {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-md);
+        }
+        
+        .modal-instructions {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.05);
+            padding: var(--space-6);
+            border-radius: var(--radius-xl);
+            margin-bottom: var(--space-8);
+        }
+        
+        .instruction-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-4);
+            margin-bottom: var(--space-4);
+            color: var(--light-3);
+            font-size: 0.875rem;
+        }
+        
+        .instruction-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .instruction-item i {
+            color: var(--primary);
+            font-size: 1rem;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: var(--space-4);
+            justify-content: center;
+        }
+        
+        /* ============================================
+           CONTACT SECTION - 100 lines
+        ============================================ */
+        .contact-section {
+            background: linear-gradient(135deg, var(--dark-2), var(--dark-1));
+            border-radius: var(--radius-3xl);
+            padding: var(--space-20);
+            margin: var(--space-20) 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-premium);
+        }
+        
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-6);
+            justify-content: center;
+            margin-top: var(--space-12);
+        }
+        
+        .contact-btn {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            padding: var(--space-6) var(--space-8);
+            font-size: 1.125rem;
+        }
+        
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-telegram {
+            background: linear-gradient(135deg, #0088cc, #0077b5);
+            color: white;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-whatsapp:hover,
+        .btn-telegram:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        /* ============================================
+           FOOTER - 80 lines
+        ============================================ */
+        .footer {
+            background: var(--dark-2);
+            padding: var(--space-20) 0 var(--space-12);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-premium);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-8);
+            text-align: center;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+        }
+        
+        .footer-text {
+            color: var(--light-4);
+            max-width: 600px;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: var(--space-6);
+            margin-top: var(--space-6);
+        }
+        
+        .social-link {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-3);
+            font-size: 1.25rem;
+            transition: all var(--transition-normal);
+        }
+        
+        .social-link:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        /* ============================================
+           NOTIFICATION - 60 lines
+        ============================================ */
+        .notification {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: linear-gradient(135deg, var(--dark-2), var(--dark-1));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            box-shadow: var(--shadow-2xl);
+            z-index: var(--z-toast);
+            transform: translateX(100%);
+            opacity: 0;
+            transition: all var(--transition-bounce);
+            max-width: 400px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-secondary);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .notification-content {
+            flex: 1;
+        }
+        
+        .notification-title {
+            font-weight: 600;
+            color: var(--light-1);
+            margin-bottom: 2px;
+        }
+        
+        .notification-message {
+            color: var(--light-3);
+            font-size: 0.875rem;
+        }
+        
+        /* ============================================
+           RESPONSIVE DESIGN - 150 lines
+        ============================================ */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .container {
+                padding: 0 var(--space-8);
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            h1 {
+                font-size: 3rem;
+            }
+            
+            h2 {
+                font-size: 2.25rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .payment-methods {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 var(--space-6);
+            }
+            
+            .hero {
+                padding-top: 10rem;
+                padding-bottom: 6rem;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: var(--space-16) 0;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-actions {
+                flex-direction: column;
+            }
+            
+            .hero-actions .btn {
+                width: 100%;
+            }
+            
+            .contact-btn {
+                min-width: 100%;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .modal-actions .btn {
+                width: 100%;
+            }
+            
+            .notification {
+                bottom: 20px;
+                right: 20px;
+                left: 20px;
+                max-width: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.75rem;
+            }
+            
+            .container {
+                padding: 0 var(--space-4);
+            }
+            
+            .section {
+                padding: var(--space-12) 0;
+            }
+            
+            .payment-section,
+            .contact-section {
+                padding: var(--space-12) var(--space-6);
+            }
+            
+            .hero-stats {
+                gap: var(--space-6);
+                justify-content: space-between;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-elements">
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+    </div>
+    
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="notification-content">
+            <div class="notification-title" id="notificationTitle">Berhasil!</div>
+            <div class="notification-message" id="notificationMessage">Teks berhasil disalin ke clipboard</div>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#home" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="logo-text">SANZZSTORE</div>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="#home" class="nav-link">Beranda</a>
+                    <a href="#products" class="nav-link">Produk</a>
+                    <a href="#payment" class="nav-link">Pembayaran</a>
+                    <a href="#contact" class="nav-link">Kontak</a>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="btn btn-outline btn-sm" id="themeToggle">
+                        <i class="fas fa-palette"></i>
+                    </button>
+                    <button class="btn btn-primary btn-sm" id="whatsappBtn">
+                        <i class="fab fa-whatsapp"></i> Order
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i> PREMIUM DIGITAL PRODUCTS
+                </div>
+                <h1 class="hero-title">SANZZSTORE Premium</h1>
+                <p class="hero-description">
+                    Platform terpercaya untuk produk digital premium terbaik. 
+                    Dapatkan akses ke panel hosting, aplikasi unbanned, dan berbagai 
+                    produk digital eksklusif dengan garansi resmi.
+                </p>
+                <div class="hero-actions">
+                    <a href="#products" class="btn btn-primary btn-lg">
+                        <i class="fas fa-shopping-cart"></i> Lihat Produk
+                    </a>
+                    <button class="btn btn-accent btn-lg" id="showQrisBtn">
+                        <i class="fas fa-qrcode"></i> QRIS Payment
+                    </button>
+                    <a href="#contact" class="btn btn-outline btn-lg">
+                        <i class="fas fa-headset"></i> Konsultasi
+                    </a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Original Product</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Support</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Happy Customers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Products Section -->
+    <section class="section" id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Produk <span class="text-gradient-premium">Premium</span></h2>
+                <p>Pilih dari berbagai produk digital premium berkualitas tinggi</p>
+            </div>
+            
+            <!-- Category 1: Pterodactyl Panel -->
+            <div class="product-category">
+                <div class="category-header">
+                    <h3 class="category-title">
+                        <i class="fas fa-server"></i> PTERODACTYL PANEL
+                    </h3>
+                </div>
+                
+                <div class="products-grid">
+                    <!-- Open Panel Pterodactyl -->
+                    <div class="product-card">
+                        <div class="product-header">
+                            <div class="product-icon">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-name">Open Panel Pterodactyl</div>
+                                <span class="product-tag">Panel Hosting</span>
+                            </div>
+                        </div>
+                        
+                        <p class="product-description">
+                            Panel hosting Pterodactyl lengkap dengan semua fitur premium untuk manage game server dan aplikasi.
+                        </p>
+                        
+                        <div class="product-features">
+                            <ul class="feature-list">
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Full root access & control</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Unlimited game servers</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Auto backup system</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>DDoS protection</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>24/7 technical support</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="product-pricing">
+                            <div class="price-item">
+                                <span class="price-label">Harga Normal</span>
+                                <span class="price-value">Rp 500.000</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">Harga Promo</span>
+                                <span class="price-value">Rp 350.000</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product-actions">
+                            <button class="btn btn-primary product-whatsapp-btn" data-product="Open Panel Pterodactyl">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </button>
+                            <button class="btn btn-outline product-telegram-btn" data-product="Open Panel Pterodactyl">
+                                <i class="fab fa-telegram"></i> Telegram
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Open Reseller -->
+                    <div class="product-card">
+                        <div class="product-header">
+                            <div class="product-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-name">Open Reseller Panel</div>
+                                <span class="product-tag">Reseller Package</span>
+                            </div>
+                        </div>
+                        
+                        <p class="product-description">
+                            Paket reseller panel Pterodactyl dengan harga khusus untuk bisnis dan keagenan.
+                        </p>
+                        
+                        <div class="product-features">
+                            <ul class="feature-list">
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>White-label dashboard</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Multi-user management</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Custom pricing system</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>API access</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Priority support</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="product-pricing">
+                            <div class="price-item">
+                                <span class="price-label">Paket Silver</span>
+                                <span class="price-value">Rp 750.000</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">Paket Gold</span>
+                                <span class="price-value">Rp 1.200.000</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">Paket Platinum</span>
+                                <span class="price-value">Rp 2.000.000</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product-actions">
+                            <button class="btn btn-primary product-whatsapp-btn" data-product="Open Reseller Panel">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </button>
+                            <button class="btn btn-outline product-telegram-btn" data-product="Open Reseller Panel">
+                                <i class="fab fa-telegram"></i> Telegram
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Open Admin Panel -->
+                    <div class="product-card">
+                        <div class="product-header">
+                            <div class="product-icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-name">Open Admin Panel</div>
+                                <span class="product-tag">Admin Access</span>
+                            </div>
+                        </div>
+                        
+                        <p class="product-description">
+                            Akses admin panel lengkap dengan semua permission untuk manage server dan user.
+                        </p>
+                        
+                        <div class="product-features">
+                            <ul class="feature-list">
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Full admin privileges</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>User management system</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Server monitoring tools</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Security settings</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Backup & restore</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="product-pricing">
+                            <div class="price-item">
+                                <span class="price-label">Admin Basic</span>
+                                <span class="price-value">Rp 300.000</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">Admin Pro</span>
+                                <span class="price-value">Rp 500.000</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product-actions">
+                            <button class="btn btn-primary product-whatsapp-btn" data-product="Open Admin Panel">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </button>
+                            <button class="btn btn-outline product-telegram-btn" data-product="Open Admin Panel">
+                                <i class="fab fa-telegram"></i> Telegram
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Open Owner Panel -->
+                    <div class="product-card">
+                        <div class="product-header">
+                            <div class="product-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-name">Open Owner Panel</div>
+                                <span class="product-tag">Owner Access</span>
+                            </div>
+                        </div>
+                        
+                        <p class="product-description">
+                            Paket owner dengan akses penuh dan kontrol total atas seluruh sistem panel.
+                        </p>
+                        
+                        <div class="product-features">
+                            <ul class="feature-list">
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Full system control</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Custom branding</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Revenue tracking</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Advanced analytics</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Lifetime updates</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="product-pricing">
+                            <div class="price-item">
+                                <span class="price-label">Owner Starter</span>
+                                <span class="price-value">Rp 1.500.000</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">Owner Business</span>
+                                <span class="price-value">Rp 3.000.000</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product-actions">
+                            <button class="btn btn-primary product-whatsapp-btn" data-product="Open Owner Panel">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </button>
+                            <button class="btn btn-outline product-telegram-btn" data-product="Open Owner Panel">
+                                <i class="fab fa-telegram"></i> Telegram
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Category 2: Sell APK Unbanned -->
+            <div class="product-category">
+                <div class="category-header">
+                    <h3 class="category-title">
+                        <i class="fas fa-shield-alt"></i> SELL APK UNBANNED
+                    </h3>
+                </div>
+                
+                <div class="products-grid">
+                    <!-- APK Unbanned Premium -->
+                    <div class="product-card">
+                        <div class="product-header">
+                            <div class="product-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-name">APK Unbanned Premium</div>
+                                <span class="product-tag">Anti-Ban Solution</span>
+                            </div>
+                        </div>
+                        
+                        <p class="product-description">
+                            APK mod dengan sistem anti-ban terbaru untuk berbagai aplikasi dan game populer.
+                        </p>
+                        
+                        <div class="product-features">
+                            <ul class="feature-list">
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Advanced anti-ban system</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Regular updates</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Multi-account support</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Custom features</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>24/7 customer support</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="product-pricing">
+                            <div class="price-item">
+                                <span class="price-label">1 Month</span>
+                                <span class="price-value">Rp 100.000</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">3 Months</span>
+                                <span class="price-value">Rp 250.000</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">Lifetime</span>
+                                <span class="price-value">Rp 500.000</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product-actions">
+                            <button class="btn btn-primary product-whatsapp-btn" data-product="APK Unbanned Premium">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </button>
+                            <button class="btn btn-outline product-telegram-btn" data-product="APK Unbanned Premium">
+                                <i class="fab fa-telegram"></i> Telegram
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- APK Unbanned Reseller -->
+                    <div class="product-card">
+                        <div class="product-header">
+                            <div class="product-icon">
+                                <i class="fas fa-store"></i>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-name">APK Unbanned Reseller</div>
+                                <span class="product-tag">Reseller Package</span>
+                            </div>
+                        </div>
+                        
+                        <p class="product-description">
+                            Paket reseller APK unbanned dengan harga khusus dan sistem keagenan lengkap.
+                        </p>
+                        
+                        <div class="product-features">
+                            <ul class="feature-list">
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>White-label APK</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Dashboard management</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Bulk license keys</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Marketing materials</span>
+                                </li>
+                                <li class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Priority updates</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="product-pricing">
+                            <div class="price-item">
+                                <span class="price-label">Reseller Basic</span>
+                                <span class="price-value">Rp 750.000</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">Reseller Pro</span>
+                                <span class="price-value">Rp 1.500.000</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">Master Reseller</span>
+                                <span class="price-value">Rp 3.000.000</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product-actions">
+                            <button class="btn btn-primary product-whatsapp-btn" data-product="APK Unbanned Reseller">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </button>
+                            <button class="btn btn-outline product-telegram-btn" data-product="APK Unbanned Reseller">
+                                <i class="fab fa-telegram"></i> Telegram
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Payment Methods Section -->
+    <section class="payment-section" id="payment">
+        <div class="container">
+            <div class="section-title">
+                <h2>Metode <span class="text-gradient-premium">Pembayaran</span></h2>
+                <p>Bayar dengan metode yang paling nyaman untuk Anda</p>
+            </div>
+            
+            <div class="payment-methods">
+                <!-- DANA -->
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon dana">
+                            <i class="fab fa-dyalog"></i>
+                        </div>
+                        <div>
+                            <div class="payment-name">DANA</div>
+                            <p class="text-light-4">E-wallet Indonesia</p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-number-container">
+                        <div class="payment-number" id="danaNumber">085880839270</div>
+                        <div class="copy-indicator" id="danaCopyIndicator">
+                            <i class="fas fa-check"></i> Tersalin
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-secondary copy-btn" data-copy="danaNumber" data-type="dana">
+                        <i class="fas fa-copy"></i> Salin Nomor
+                    </button>
+                </div>
+                
+                <!-- OVO -->
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon ovo">
+                            <i class="fab fa-cc-amazon-pay"></i>
+                        </div>
+                        <div>
+                            <div class="payment-name">OVO</div>
+                            <p class="text-light-4">Digital Payment</p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-number-container">
+                        <div class="payment-number" id="ovoNumber">085880839270</div>
+                        <div class="copy-indicator" id="ovoCopyIndicator">
+                            <i class="fas fa-check"></i> Tersalin
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-secondary copy-btn" data-copy="ovoNumber" data-type="ovo">
+                        <i class="fas fa-copy"></i> Salin Nomor
+                    </button>
+                </div>
+                
+                <!-- GoPay -->
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon gopay">
+                            <i class="fab fa-google-pay"></i>
+                        </div>
+                        <div>
+                            <div class="payment-name">GoPay</div>
+                            <p class="text-light-4">by Gojek</p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-number-container">
+                        <div class="payment-number" id="gopayNumber">085880839270</div>
+                        <div class="copy-indicator" id="gopayCopyIndicator">
+                            <i class="fas fa-check"></i> Tersalin
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-secondary copy-btn" data-copy="gopayNumber" data-type="gopay">
+                        <i class="fas fa-copy"></i> Salin Nomor
+                    </button>
+                </div>
+                
+                <!-- QRIS -->
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon qris">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <div>
+                            <div class="payment-name">QRIS Payment</div>
+                            <p class="text-light-4">Scan untuk bayar</p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-number-container">
+                        <div class="payment-number">Scan QR Code untuk pembayaran cepat</div>
+                    </div>
+                    
+                    <button class="btn btn-accent copy-btn" id="showQrisModalBtn">
+                        <i class="fas fa-expand"></i> Lihat & Download QRIS
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hubungi <span class="text-gradient-premium">Kami</span></h2>
+                <p>Butuh bantuan? Tim support kami siap membantu 24/7</p>
+            </div>
+            
+            <div class="contact-buttons">
+                <a href="https://wa.me/6285880839270?text=Halo%20SANZZSTORE,%20saya%20ingin%20konsultasi%20tentang%20produk%20digital" 
+                   class="btn btn-whatsapp contact-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsApp Konsultasi
+                </a>
+                
+                <a href="https://t.me/Sanzz1232" 
+                   class="btn btn-telegram contact-btn" target="_blank">
+                    <i class="fab fa-telegram"></i> Telegram @Sanzz1232
+                </a>
+                
+                <button class="btn btn-outline contact-btn" data-copy="085880839270">
+                    <i class="fas fa-copy"></i> Salin Nomor WhatsApp
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="logo-text">SANZZSTORE</div>
+                </div>
+                
+                <p class="footer-text">
+                    © 2023 SANZZSTORE Premium. All rights reserved. 
+                    Platform terpercaya untuk produk digital premium dengan kualitas terbaik 
+                    dan garansi resmi. Transaksi aman dan terjamin.
+                </p>
+                
+                <div class="social-links">
+                    <a href="https://wa.me/6285880839270" class="social-link" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://t.me/Sanzz1232" class="social-link" target="_blank">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- QRIS Modal -->
+    <div class="modal" id="qrisModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fas fa-qrcode"></i> QRIS Payment Code
+                </div>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="qris-container">
+                    <img src="https://files.catbox.moe/nfkk8a.jpg" alt="QRIS Code" class="qris-image" id="qrisImage">
+                </div>
+                
+                <div class="modal-instructions">
+                    <div class="instruction-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Buka aplikasi e-wallet atau mobile banking Anda</span>
+                    </div>
+                    <div class="instruction-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Pilih menu pembayaran QRIS atau scan QR code</span>
+                    </div>
+                    <div class="instruction-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Scan kode QR di atas dengan kamera</span>
+                    </div>
+                    <div class="instruction-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Masukkan nominal sesuai invoice yang diberikan</span>
+                    </div>
+                    <div class="instruction-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Konfirmasi pembayaran dan kirim bukti ke admin</span>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="btn btn-accent" id="downloadQrisBtn">
+                        <i class="fas fa-download"></i> Download QR Code
+                    </button>
+                    <button class="btn btn-outline" id="closeModalBtn">
+                        <i class="fas fa-times"></i> Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ============================================
+        // CONFIGURATION
+        // ============================================
+        const CONFIG = {
+            whatsappNumber: '6285880839270',
+            telegramUsername: 'Sanzz1232',
+            qrisImageUrl: 'https://files.catbox.moe/nfkk8a.jpg',
+            products: {
+                'Open Panel Pterodactyl': { price: 'Rp 350.000 - 500.000' },
+                'Open Reseller Panel': { price: 'Rp 750.000 - 2.000.000' },
+                'Open Admin Panel': { price: 'Rp 300.000 - 500.000' },
+                'Open Owner Panel': { price: 'Rp 1.500.000 - 3.000.000' },
+                'APK Unbanned Premium': { price: 'Rp 100.000 - 500.000' },
+                'APK Unbanned Reseller': { price: 'Rp 750.000 - 3.000.000' }
+            }
+        };
+        
+        // ============================================
+        // DOM ELEMENTS
+        // ============================================
+        const DOM = {
+            // Header
+            header: document.getElementById('header'),
+            
+            // Modals
+            qrisModal: document.getElementById('qrisModal'),
+            modalClose: document.getElementById('modalClose'),
+            closeModalBtn: document.getElementById('closeModalBtn'),
+            qrisImage: document.getElementById('qrisImage'),
+            
+            // Buttons
+            showQrisBtn: document.getElementById('showQrisBtn'),
+            showQrisModalBtn: document.getElementById('showQrisModalBtn'),
+            downloadQrisBtn: document.getElementById('downloadQrisBtn'),
+            whatsappBtn: document.getElementById('whatsappBtn'),
+            themeToggle: document.getElementById('themeToggle'),
+            
+            // Notification
+            notification: document.getElementById('notification'),
+            notificationTitle: document.getElementById('notificationTitle'),
+            notificationMessage: document.getElementById('notificationMessage'),
+            
+            // Copy indicators
+            danaCopyIndicator: document.getElementById('danaCopyIndicator'),
+            ovoCopyIndicator: document.getElementById('ovoCopyIndicator'),
+            gopayCopyIndicator: document.getElementById('gopayCopyIndicator')
+        };
+        
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+        const Utils = {
+            // Show notification
+            showNotification(title, message, type = 'success') {
+                DOM.notificationTitle.textContent = title;
+                DOM.notificationMessage.textContent = message;
+                
+                // Set icon based on type
+                const icon = DOM.notification.querySelector('.notification-icon i');
+                icon.className = type === 'success' ? 'fas fa-check-circle' : 
+                                type === 'error' ? 'fas fa-exclamation-circle' :
+                                'fas fa-info-circle';
+                
+                // Set color based on type
+                DOM.notification.querySelector('.notification-icon').style.background = 
+                    type === 'success' ? 'var(--gradient-secondary)' :
+                    type === 'error' ? 'var(--gradient-danger)' :
+                    'var(--gradient-primary)';
+                
+                DOM.notification.classList.add('show');
+                
+                // Auto hide after 5 seconds
+                setTimeout(() => {
+                    DOM.notification.classList.remove('show');
+                }, 5000);
+            },
+            
+            // Copy to clipboard
+            async copyToClipboard(text) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                } catch (err) {
+                    // Fallback for older browsers
+                    const textArea = document.createElement('textarea');
+                    textArea.value = text;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    return true;
+                }
+            },
+            
+            // Download QRIS image
+            downloadQRIS() {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const img = new Image();
+                
+                // Handle CORS
+                img.crossOrigin = 'Anonymous';
+                img.onload = function() {
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    ctx.drawImage(img, 0, 0);
+                    
+                    // Convert to blob and download
+                    canvas.toBlob(function(blob) {
+                        const url = URL.createObjectURL(blob);
+                        const link = document.createElement('a');
+                        link.href = url;
+                        link.download = 'sanzzstore-qris-payment.jpg';
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        URL.revokeObjectURL(url);
+                        
+                        Utils.showNotification(
+                            'QRIS Downloaded',
+                            'QR code berhasil diunduh ke penyimpanan',
+                            'success'
+                        );
+                    }, 'image/jpeg', 1.0);
+                };
+                
+                img.onerror = function() {
+                    // Fallback: Direct download
+                    const link = document.createElement('a');
+                    link.href = CONFIG.qrisImageUrl;
+                    link.download = 'sanzzstore-qris-payment.jpg';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    
+                    Utils.showNotification(
+                        'QRIS Downloaded',
+                        'QR code berhasil diunduh',
+                        'success'
+                    );
+                };
+                
+                img.src = CONFIG.qrisImageUrl;
+            },
+            
+            // Generate WhatsApp message
+            generateWhatsAppMessage(productName) {
+                const product = CONFIG.products[productName] || {};
+                const message = `Halo SANZZSTORE, saya tertarik dengan produk:\n\n` +
+                               `📦 Produk: ${productName}\n` +
+                               `💰 Harga: ${product.price || 'Tanya harga'}\n\n` +
+                               `Bisa info detail dan cara pemesanannya?`;
+                return encodeURIComponent(message);
+            },
+            
+            // Generate Telegram message
+            generateTelegramMessage(productName) {
+                const product = CONFIG.products[productName] || {};
+                const message = `Halo @Sanzz1232, saya tertarik dengan produk:\n\n` +
+                               `📦 Produk: ${productName}\n` +
+                               `💰 Harga: ${product.price || 'Tanya harga'}\n\n` +
+                               `Bisa info detail dan cara pemesanannya?`;
+                return encodeURIComponent(message);
+            },
+            
+            // Format currency
+            formatCurrency(amount) {
+                return new Intl.NumberFormat('id-ID', {
+                    style: 'currency',
+                    currency: 'IDR',
+                    minimumFractionDigits: 0
+                }).format(amount);
+            }
+        };
+        
+        // ============================================
+        // MODAL MANAGEMENT
+        // ============================================
+        const Modal = {
+            // Open QRIS modal
+            openQRISModal() {
+                DOM.qrisModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            },
+            
+            // Close QRIS modal
+            closeQRISModal() {
+                DOM.qrisModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        };
+        
+        // ============================================
+        // PAYMENT MANAGEMENT
+        // ============================================
+        const Payment = {
+            // Copy payment number
+            async copyPaymentNumber(type) {
+                const number = '085880839270';
+                const names = {
+                    dana: 'DANA',
+                    ovo: 'OVO',
+                    gopay: 'GoPay'
+                };
+                
+                try {
+                    await Utils.copyToClipboard(number);
+                    
+                    // Show copy indicator
+                    const indicator = document.getElementById(`${type}CopyIndicator`);
+                    if (indicator) {
+                        indicator.classList.add('show');
+                        setTimeout(() => {
+                            indicator.classList.remove('show');
+                        }, 2000);
+                    }
+                    
+                    Utils.showNotification(
+                        'Berhasil Disalin',
+                        `Nomor ${names[type]} berhasil disalin ke clipboard`,
+                        'success'
+                    );
+                    
+                } catch (error) {
+                    Utils.showNotification(
+                        'Gagal',
+                        'Gagal menyalin nomor',
+                        'error'
+                    );
+                }
+            },
+            
+            // Setup copy buttons
+            setupCopyButtons() {
+                const copyButtons = document.querySelectorAll('[data-copy]');
+                
+                copyButtons.forEach(button => {
+                    button.addEventListener('click', async (e) => {
+                        e.preventDefault();
+                        
+                        const targetId = button.getAttribute('data-copy');
+                        const type = button.getAttribute('data-type');
+                        
+                        if (type) {
+                            // For payment methods
+                            await this.copyPaymentNumber(type);
+                        } else {
+                            // For general copy
+                            const element = document.getElementById(targetId);
+                            if (element) {
+                                await Utils.copyToClipboard(element.textContent);
+                                Utils.showNotification(
+                                    'Berhasil Disalin',
+                                    'Teks berhasil disalin ke clipboard',
+                                    'success'
+                                );
+                            }
+                        }
+                    });
+                });
+            }
+        };
+        
+        // ============================================
+        // PRODUCT MANAGEMENT
+        // ============================================
+        const Product = {
+            // Setup product action buttons
+            setupProductButtons() {
+                // WhatsApp buttons
+                const whatsappButtons = document.querySelectorAll('.product-whatsapp-btn');
+                whatsappButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const productName = button.getAttribute('data-product');
+                        const message = Utils.generateWhatsAppMessage(productName);
+                        const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${message}`;
+                        window.open(url, '_blank');
+                    });
+                });
+                
+                // Telegram buttons
+                const telegramButtons = document.querySelectorAll('.product-telegram-btn');
+                telegramButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const productName = button.getAttribute('data-product');
+                        const message = Utils.generateTelegramMessage(productName);
+                        const url = `https://t.me/${CONFIG.telegramUsername}?text=${message}`;
+                        window.open(url, '_blank');
+                    });
+                });
+            }
+        };
+        
+        // ============================================
+        // EVENT MANAGEMENT
+        // ============================================
+        const EventManager = {
+            init() {
+                // QRIS Modal
+                DOM.showQrisBtn.addEventListener('click', () => Modal.openQRISModal());
+                DOM.showQrisModalBtn.addEventListener('click', () => Modal.openQRISModal());
+                DOM.modalClose.addEventListener('click', () => Modal.closeQRISModal());
+                DOM.closeModalBtn.addEventListener('click', () => Modal.closeQRISModal());
+                
+                // Download QRIS
+                DOM.downloadQrisBtn.addEventListener('click', () => {
+                    Utils.downloadQRIS();
+                    Modal.closeQRISModal();
+                });
+                
+                // Close modal on overlay click
+                DOM.qrisModal.addEventListener('click', (e) => {
+                    if (e.target === DOM.qrisModal) {
+                        Modal.closeQRISModal();
+                    }
+                });
+                
+                // Close modal on Escape key
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && DOM.qrisModal.classList.contains('active')) {
+                        Modal.closeQRISModal();
+                    }
+                });
+                
+                // Header scroll effect
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 100) {
+                        DOM.header.classList.add('scrolled');
+                    } else {
+                        DOM.header.classList.remove('scrolled');
+                    }
+                });
+                
+                // Smooth scroll for navigation links
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        
+                        const targetId = this.getAttribute('href');
+                        if (targetId === '#') return;
+                        
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 100,
+                                behavior: 'smooth'
+                            });
+                        }
+                    });
+                });
+                
+                // WhatsApp button
+                DOM.whatsappBtn.addEventListener('click', () => {
+                    const url = `https://wa.me/${CONFIG.whatsappNumber}?text=Halo%20SANZZSTORE,%20saya%20ingin%20order%20produk`;
+                    window.open(url, '_blank');
+                });
+                
+                // Theme toggle
+                DOM.themeToggle.addEventListener('click', () => {
+                    const currentTheme = document.documentElement.getAttribute('data-theme');
+                    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                    document.documentElement.setAttribute('data-theme', newTheme);
+                    
+                    Utils.showNotification(
+                        'Theme Changed',
+                        `Switched to ${newTheme} theme`,
+                        'info'
+                    );
+                });
+            }
+        };
+        
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        const init = () => {
+            // Setup event listeners
+            EventManager.init();
+            
+            // Setup payment functionality
+            Payment.setupCopyButtons();
+            
+            // Setup product buttons
+            Product.setupProductButtons();
+            
+            // Show welcome notification
+            setTimeout(() => {
+                Utils.showNotification(
+                    'Welcome to SANZZSTORE',
+                    'Premium digital products at your fingertips',
+                    'success'
+                );
+            }, 1500);
+            
+            // Log initialization
+            console.log('SANZZSTORE - Premium Digital Store initialized');
+        };
+        
+        // Start the application
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
